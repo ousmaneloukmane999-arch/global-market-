@@ -7,23 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f1115;
-    --card: #181b21;
-    --primary: #00e676;
-    --text: #ffffff;
-    --text-muted: #8b92a5;
-    --border: #2a2e38;
-    --danger: #ff5252;
+    --bg: #0f1115; --card: #181b21; --primary: #00e676;
+    --text: #ffffff; --text-muted: #8b92a5; --border: #2a2e38; --danger: #ff5252;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
   body { background-color: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
   /* Header */
-  header { background: rgba(15, 17, 21, 0.9); backdrop-filter: blur(10px); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+  header { background: rgba(15, 17, 21, 0.9); backdrop-filter: blur(10px); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
   .logo { font-size: 20px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
-  .search-bar { display: flex; flex: 1; max-width: 400px; margin: 0 20px; }
+  .search-bar { display: flex; flex: 1; max-width: 400px; margin: 0 10px; }
   .search-bar input { width: 100%; padding: 10px 15px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; color: var(--text); outline: none; font-size: 14px; }
-  .search-bar input:focus { border-color: var(--primary); }
   .nav-btns { display: flex; gap: 10px; align-items: center; }
   .nav-btns button { background: transparent; border: none; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 12px; border-radius: 8px; transition: 0.2s; }
   .nav-btns button.active { background: var(--border); color: var(--text); }
@@ -35,7 +29,7 @@
   .page.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Notification Toast */
+  /* Toast */
   .toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #000; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 14px; z-index: 2000; display: none; box-shadow: 0 4px 15px rgba(0,230,118,0.4); }
 
   /* Formulaire */
@@ -46,34 +40,29 @@
   .input-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; }
   .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 14px; background: #0f1115; border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 15px; outline: none; }
   .input-group input:focus, .input-group select:focus, .input-group textarea:focus { border-color: var(--primary); }
-  
   .btn-main { width: 100%; padding: 16px; background: var(--primary); color: #000; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px; }
-  .btn-main:hover { opacity: 0.9; }
 
   /* Google Button */
   .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; background: #fff; color: #333; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 20px; }
   .google-btn img { width: 20px; height: 20px; }
   .divider { text-align: center; color: var(--text-muted); font-size: 12px; margin: 20px 0; position: relative; }
   .divider::before, .divider::after { content: ""; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--border); }
-  .divider::before { left: 0; }
-  .divider::after { right: 0; }
+  .divider::before { left: 0; } .divider::after { right: 0; }
 
   /* Boutique */
-  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
   .section-title { font-size: 20px; }
   .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
   .article-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: 0.2s; }
-  .article-card:hover { border-color: #3a3f4b; transform: translateY(-2px); }
   .article-img { height: 160px; background: #222630; display: flex; justify-content: center; align-items: center; font-size: 40px; background-size: cover; background-position: center; }
   .article-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
   .article-title { font-weight: 700; font-size: 16px; margin-bottom: 5px; }
   .article-price { color: var(--primary); font-weight: 800; font-size: 18px; margin-bottom: 10px; }
   .article-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; flex: 1; }
-  
   .action-btns { display: flex; gap: 8px; margin-top: auto; }
   .btn-buy { flex: 1; padding: 10px; background: rgba(0, 230, 118, 0.1); color: var(--primary); border: 1px solid rgba(0, 230, 118, 0.2); border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
   .btn-chat { flex: 1; padding: 10px; background: var(--border); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
-  .btn-delete { padding: 10px; background: rgba(255, 82, 82, 0.1); color: var(--danger); border: 1px solid rgba(255, 82, 82, 0.2); border-radius: 8px; cursor: pointer; }
+  .btn-delete { padding: 10px; background: rgba(255, 82, 82, 0.1); color: var(--danger); border: 1px solid rgba(255, 82, 82, 0.2); border-radius: 8px; cursor: pointer; flex: 1; }
 
   /* Chat Modal */
   .chat-modal { position: fixed; bottom: 20px; right: 20px; width: 350px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; display: none; flex-direction: column; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); overflow: hidden; }
@@ -92,7 +81,6 @@
 </head>
 <body>
 
-<!-- Toast Notification -->
 <div class="toast" id="toast">Action réussie !</div>
 
 <header>
@@ -109,17 +97,14 @@
 
 <div class="container">
   
-  <!-- PAGE BOUTIQUE -->
   <div id="page-boutique" class="page active">
     <div class="section-header">
       <h2 class="section-title" id="shopTitle">Les articles du marché</h2>
-      <!-- Bouton d'ajout rapide visible seulement par le vendeur connecté -->
       <button class="btn-main" id="quickAddBtn" style="display:none; width:auto; padding:10px 20px; margin:0;" onclick="showPage('vendeur')">+ Ajouter un article</button>
     </div>
     <div id="articlesContainer" class="articles-grid"></div>
   </div>
 
-  <!-- PAGE VENDEUR -->
   <div id="page-vendeur" class="page">
     <div class="form-card">
       <h2 id="vTitle">Ouvrir ma boutique</h2>
@@ -138,301 +123,167 @@
         <p style="font-size:13px; color:var(--text-muted);" id="dashEmail">email@gmail.com</p>
       </div>
 
-      <!-- FORMULAIRE DE CREATION DE BOUTIQUE (Caché si connecté) -->
       <div id="shopForm">
-        <div class="input-group">
-          <label>Nom complet</label>
-          <input type="text" id="vName" placeholder="Ex: Moussa Diallo">
-        </div>
-        <div class="input-group">
-          <label>Adresse Gmail</label>
-          <input type="email" id="vEmail" placeholder="Ex: moussa@gmail.com">
-        </div>
-        <div class="input-group">
-          <label>Nom de la boutique</label>
-          <input type="text" id="vShop" placeholder="Ex: Chez Moussa Tech">
-        </div>
-        <div class="input-group">
-          <label>Numéro WhatsApp</label>
-          <input type="tel" id="vPhone" placeholder="+227 92 00 00 00">
-        </div>
-        <div class="input-group">
-          <label>Méthode de paiement préférée</label>
-          <select id="vPayment">
-            <option value="Wave">Wave</option>
-            <option value="MyNita">MyNita</option>
-            <option value="Airtel Money">Airtel Money</option>
-            <option value="Moov Money">Moov Money</option>
-          </select>
+        <div class="input-group"><label>Nom complet</label><input type="text" id="vName" placeholder="Ex: Moussa Diallo"></div>
+        <div class="input-group"><label>Adresse Gmail</label><input type="email" id="vEmail" placeholder="Ex: moussa@gmail.com"></div>
+        <div class="input-group"><label>Nom de la boutique</label><input type="text" id="vShop" placeholder="Ex: Chez Moussa Tech"></div>
+        <div class="input-group"><label>Numéro WhatsApp</label><input type="tel" id="vPhone" placeholder="+227 92 00 00 00"></div>
+        <div class="input-group"><label>Méthode de paiement</label>
+          <select id="vPayment"><option value="Wave">Wave</option><option value="MyNita">MyNita</option><option value="Airtel Money">Airtel Money</option><option value="Moov Money">Moov Money</option></select>
         </div>
         <button class="btn-main" onclick="registerSeller()">Créer ma boutique</button>
       </div>
 
-      <!-- FORMULAIRE D'AJOUT D'ARTICLE (Visible seulement si connecté) -->
       <div id="articleForm" style="display:none;">
         <h3 style="margin-bottom:15px; font-size:18px;">Publier un nouvel article</h3>
-        <div class="input-group">
-          <label>Titre de l'article</label>
-          <input type="text" id="artTitle" placeholder="Ex: iPhone 13 Pro">
-        </div>
-        <div class="input-group">
-          <label>Prix (FCFA)</label>
-          <input type="number" id="artPrice" placeholder="Ex: 250000">
-        </div>
-        <div class="input-group">
-          <label>Description</label>
-          <textarea id="artDesc" rows="3" placeholder="Détails de l'article..."></textarea>
-        </div>
-        <div class="input-group">
-          <label>Lien de l'image (Optionnel)</label>
-          <input type="url" id="artImg" placeholder="https://exemple.com/image.jpg">
-        </div>
+        <div class="input-group"><label>Titre</label><input type="text" id="artTitle" placeholder="Ex: iPhone 13 Pro"></div>
+        <div class="input-group"><label>Prix (FCFA)</label><input type="number" id="artPrice" placeholder="Ex: 250000"></div>
+        <div class="input-group"><label>Description</label><textarea id="artDesc" rows="3" placeholder="Détails..."></textarea></div>
+        <div class="input-group"><label>Lien image (Optionnel)</label><input type="url" id="artImg" placeholder="https://..."></div>
         <button class="btn-main" onclick="addArticle()">Publier l'article</button>
       </div>
-
     </div>
   </div>
 
 </div>
 
-<!-- FOOTER SIGNATURE -->
-<div class="footer">
-  Fait par <span>Ousmane</span> · Idée proposée par <span>Nafiz</span>
-</div>
+<div class="footer">Fait par <span>Ousmane</span> · Idée proposée par <span>Nafiz</span></div>
 
-<!-- MODAL CHAT -->
 <div class="chat-modal" id="chatModal">
-  <div class="chat-header">
-    <span id="chatTitle">Chat</span>
-    <button onclick="closeChat()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer;">×</button>
-  </div>
+  <div class="chat-header"><span id="chatTitle">Chat</span><button onclick="closeChat()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer;">×</button></div>
   <div class="chat-body" id="chatBody"></div>
-  <div class="chat-input-area">
-    <input type="text" id="chatInput" placeholder="Écrire un message...">
-    <button onclick="sendChat()">➤</button>
-  </div>
+  <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Message..."><button onclick="sendChat()">➤</button></div>
 </div>
 
 <script>
-  // --- VARIABLES GLOBALES ---
   let currentSeller = JSON.parse(localStorage.getItem('gm_seller')) || null;
   let products = JSON.parse(localStorage.getItem('gm_products')) || [];
 
-  // --- INITIALISATION ---
-  window.onload = function() {
-    renderProducts();
-    checkSession();
-  };
+  window.onload = function() { renderProducts(); checkSession(); };
 
-  // --- SYSTEME INTELLIGENT DE SESSION ---
   function checkSession() {
     if (currentSeller) {
-      // Mise à jour de l'interface vendeur
       document.getElementById('vTitle').innerText = "Ma Boutique";
       document.getElementById('vSub').innerText = "Gérez vos articles et votre profil.";
       document.getElementById('googleSection').style.display = 'none';
       document.getElementById('shopForm').style.display = 'none';
-      document.getElementById('articleForm').style.display = 'block'; // Affiche le formulaire d'article
-      
+      document.getElementById('articleForm').style.display = 'block';
       document.getElementById('vendeurDashboard').style.display = 'block';
       document.getElementById('dashShopName').innerText = currentSeller.shopName;
       document.getElementById('dashEmail').innerText = currentSeller.email || currentSeller.phone;
-      
       document.getElementById('nav-logout').style.display = 'block';
       document.getElementById('nav-vendeur').innerText = "Ma Boutique";
-      document.getElementById('quickAddBtn').style.display = 'block'; // Bouton rapide sur l'accueil
-      
-      // Changer le titre de la boutique pour dire que c'est la sienne
+      document.getElementById('quickAddBtn').style.display = 'block';
       document.getElementById('shopTitle').innerText = "Ma Boutique : " + currentSeller.shopName;
-    } else {
-      // Mode Client normal
-      document.getElementById('shopTitle').innerText = "Les articles du marché";
-      document.getElementById('nav-vendeur').innerText = "Devenir Vendeur";
     }
   }
 
-  // --- NOTIFICATIONS ---
   function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.innerText = msg;
-    t.style.display = 'block';
+    const t = document.getElementById('toast'); t.innerText = msg; t.style.display = 'block';
     setTimeout(() => { t.style.display = 'none'; }, 3000);
   }
 
-  // --- CONNEXION GOOGLE ---
   function googleLogin() {
-    const email = prompt("Entrez votre adresse Gmail pour continuer :");
-    if(!email || !email.includes('@')) { alert("Adresse Gmail invalide."); return; }
+    const email = prompt("Entrez votre adresse Gmail :");
+    if(!email || !email.includes('@')) { alert("Invalide."); return; }
     document.getElementById('vEmail').value = email;
-    showToast("Compte Google lié : " + email);
+    showToast("Compte Google lié.");
   }
 
-  // --- NAVIGATION ---
   function showPage(pageId) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + pageId).classList.add('active');
     document.querySelectorAll('.nav-btns button').forEach(b => b.classList.remove('active'));
     document.getElementById('nav-' + pageId).classList.add('active');
-    
     if(pageId === 'boutique') renderProducts();
     if(pageId === 'vendeur') checkSession();
-    
     window.scrollTo(0, 0);
   }
 
-  // --- INSCRIPTION VENDEUR ---
   function registerSeller() {
     const name = document.getElementById('vName').value;
     const email = document.getElementById('vEmail').value;
     const shopName = document.getElementById('vShop').value;
     const phone = document.getElementById('vPhone').value;
     const payment = document.getElementById('vPayment').value;
-
-    if(!name || !shopName || !phone) { alert("Veuillez remplir tous les champs obligatoires."); return; }
-
+    if(!name || !shopName || !phone) { alert("Remplissez les champs obligatoires."); return; }
     currentSeller = { name, email, shopName, phone, payment };
     localStorage.setItem('gm_seller', JSON.stringify(currentSeller));
-
-    showToast("Félicitations ! Votre boutique est en ligne.");
-    checkSession();
-    showPage('vendeur');
+    showToast("Boutique en ligne !"); checkSession(); showPage('vendeur');
   }
 
-  // --- DECONNEXION ---
   function logout() {
-    if(confirm("Se déconnecter de votre boutique ?")) {
-      localStorage.removeItem('gm_seller');
-      showToast("Déconnecté avec succès.");
+    if(confirm("Se déconnecter ?")) {
+      localStorage.removeItem('gm_seller'); showToast("Déconnecté.");
       setTimeout(() => location.reload(), 1000);
     }
   }
 
-  // --- AJOUT D'ARTICLE (INTELLIGENT) ---
   function addArticle() {
     const title = document.getElementById('artTitle').value;
     const price = document.getElementById('artPrice').value;
     const desc = document.getElementById('artDesc').value;
     const img = document.getElementById('artImg').value;
-
-    if(!title || !price) { alert("Le titre et le prix sont obligatoires."); return; }
-
-    const newArticle = {
-      id: Date.now(),
-      shop: currentSeller.shopName,
-      title: title,
-      price: price,
-      desc: desc,
-      img: img, // On stocke le lien de l'image
-      sellerPhone: currentSeller.phone
-    };
-
-    products.push(newArticle);
+    if(!title || !price) { alert("Titre et prix obligatoires."); return; }
+    products.push({ id: Date.now(), shop: currentSeller.shopName, title, price, desc, img, sellerPhone: currentSeller.phone });
     localStorage.setItem('gm_products', JSON.stringify(products));
-
-    // Reset du formulaire
-    document.getElementById('artTitle').value = '';
-    document.getElementById('artPrice').value = '';
-    document.getElementById('artDesc').value = '';
-    document.getElementById('artImg').value = '';
-
-    showToast("Article publié avec succès !");
-    showPage('boutique');
+    document.getElementById('artTitle').value = ''; document.getElementById('artPrice').value = '';
+    document.getElementById('artDesc').value = ''; document.getElementById('artImg').value = '';
+    showToast("Article publié !"); showPage('boutique');
   }
 
-  // --- AFFICHAGE INTELLIGENT DES ARTICLES ---
   function renderProducts() {
-    const container = document.getElementById('articlesContainer');
-    container.innerHTML = '';
-
-    // Filtrer pour n'afficher que les articles du vendeur si on est sur sa page, sinon tout afficher
-    let displayedProducts = products;
-    
+    const container = document.getElementById('articlesContainer'); container.innerHTML = '';
     if(products.length === 0) {
-      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; grid-column: 1/-1;">Aucun article en vente pour le moment. <br><br> Soyez le premier à vendre !</p>`;
-      return;
+      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; grid-column: 1/-1;">Aucun article.</p>`; return;
     }
-
     products.forEach(p => {
-      // Si c'est le vendeur connecté, on affiche un bouton supprimer, sinon le bouton acheter
       const isMyArticle = currentSeller && currentSeller.shopName === p.shop;
-      
-      const actionButtons = isMyArticle 
-        ? `<button class="btn-delete" style="flex:1;" onclick="deleteArticle(${p.id})">Supprimer</button>`
-        : `<button class="btn-buy" onclick="buyProduct('${p.title}', '${p.sellerPhone}')">Acheter</button>
-           <button class="btn-chat" onclick="openChat('${p.shop}', '${p.title}')">Chatter</button>`;
-
-      const imageStyle = p.img ? `background-image: url('${p.img}');` : '';
-
+      const btns = isMyArticle ? `<button class="btn-delete" onclick="deleteArticle(${p.id})">Supprimer</button>` :
+        `<button class="btn-buy" onclick="buyProduct('${p.title}', '${p.sellerPhone}')">Acheter</button><button class="btn-chat" onclick="openChat('${p.shop}', '${p.title}')">Chatter</button>`;
+      const imgStyle = p.img ? `background-image: url('${p.img}');` : '';
       container.innerHTML += `
-        <div class="article-card">
-          <div class="article-img" style="${imageStyle}">${p.img ? '' : '🛍️'}</div>
-          <div class="article-body">
-            <div class="article-title">${p.title}</div>
-            <div style="font-size:11px; color:var(--text-muted); margin-bottom:5px;">Vendeur : ${p.shop}</div>
-            <div class="article-price">${parseInt(p.price).toLocaleString('fr-FR')} FCFA</div>
-            <div class="article-desc">${p.desc || 'Pas de description.'}</div>
-            <div class="action-btns">
-              ${actionButtons}
-            </div>
-          </div>
-        </div>
-      `;
+        <div class="article-card"><div class="article-img" style="${imgStyle}">${p.img ? '' : '🛍️'}</div>
+        <div class="article-body"><div class="article-title">${p.title}</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-bottom:5px;">Vendeur : ${p.shop}</div>
+        <div class="article-price">${parseInt(p.price).toLocaleString('fr-FR')} FCFA</div>
+        <div class="article-desc">${p.desc || 'Pas de description.'}</div>
+        <div class="action-btns">${btns}</div></div></div>`;
     });
   }
 
-  // --- RECHERCHE ---
   function searchProducts() {
     const query = document.getElementById('searchInput').value.toLowerCase();
-    const cards = document.querySelectorAll('.article-card');
-    
-    cards.forEach(card => {
-      const title = card.querySelector('.article-title').innerText.toLowerCase();
-      if(title.includes(query)) {
-        card.style.display = 'flex';
-      } else {
-        card.style.display = 'none';
-      }
+    document.querySelectorAll('.article-card').forEach(card => {
+      card.style.display = card.querySelector('.article-title').innerText.toLowerCase().includes(query) ? 'flex' : 'none';
     });
   }
 
-  // --- SUPPRESSION ARTICLE ---
   function deleteArticle(id) {
-    if(!confirm("Voulez-vous vraiment supprimer cet article ?")) return;
+    if(!confirm("Supprimer ?")) return;
     products = products.filter(p => p.id !== id);
     localStorage.setItem('gm_products', JSON.stringify(products));
-    showToast("Article supprimé.");
-    renderProducts();
+    showToast("Supprimé."); renderProducts();
   }
 
-  // --- ACHAT ---
   function buyProduct(title, phone) {
-    const method = prompt("Choisissez votre méthode de paiement : Wave, MyNita, Airtel, Moov");
+    const method = prompt("Méthode : Wave, MyNita, Airtel, Moov");
     if(!method) return;
-    alert(`Vous avez choisi de payer "${title}" via ${method}. Le vendeur (${phone}) va vous contacter pour finaliser.`);
+    alert(`Paiement de "${title}" via ${method}. Le vendeur (${phone}) vous contactera.`);
   }
 
-  // --- CHAT ---
   function openChat(shop, title) {
     document.getElementById('chatModal').style.display = 'flex';
-    document.getElementById('chatTitle').innerText = "Discussion avec " + shop;
-    document.getElementById('chatBody').innerHTML = `<div class="chat-msg">Bonjour, je suis intéressé par votre article "${title}".</div>`;
+    document.getElementById('chatTitle').innerText = "Chat avec " + shop;
+    document.getElementById('chatBody').innerHTML = `<div class="chat-msg">Bonjour, intéressé par "${title}".</div>`;
   }
-
-  function closeChat() {
-    document.getElementById('chatModal').style.display = 'none';
-  }
-
+  function closeChat() { document.getElementById('chatModal').style.display = 'none'; }
   function sendChat() {
-    const input = document.getElementById('chatInput');
-    const msg = input.value;
-    if(!msg) return;
-
+    const input = document.getElementById('chatInput'); if(!input.value) return;
     const body = document.getElementById('chatBody');
-    body.innerHTML += `<div class="chat-msg sent">${msg}</div>`;
-    input.value = '';
-    body.scrollTop = body.scrollHeight;
+    body.innerHTML += `<div class="chat-msg sent">${input.value}</div>`;
+    input.value = ''; body.scrollTop = body.scrollHeight;
   }
 </script>
-
 </body>
 </html>
